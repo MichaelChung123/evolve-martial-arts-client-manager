@@ -64,11 +64,15 @@ Default for every feature and bugfix. Overridden only by the escape hatches.
 
 Restate the goal and constraints. Name the concept being exercised. Give the Vue contrast where one exists, and say where it breaks down. State the tradeoff and what you are choosing not to do.
 
-### 2. Write the skeleton, not the solution
+### 2. Michael writes whole units, not blanks (amended 2026-12-16)
 
-**I write (mechanical):** imports, TypeScript types, file and route wiring, Alembic migrations, pytest fixtures and conftest, test scaffolding, Tailwind markup, config, boilerplate.
+Filling in `TODO(you)` blanks taught little, so for concept-critical code:
 
-**You write (concept-critical):** anything exercising an item under Learning Objectives, and Zod schemas specifically — schema design is modeling work, not boilerplate. Leave these as `// TODO(you):` comments, each carrying one short question pointing at the decision.
+- **Michael explains first.** Before any explanation, he says what he thinks the code does or how he'd build it. Then Claude corrects.
+- **Michael writes whole units.** Claude gives a short spec and the test names. Michael writes the fixtures, the assertions and the whole unit (function, route, schema, component, Alembic migration). Claude scaffolds only imports, file and route wiring, config and Tailwind markup, never the body of a concept-critical file.
+- **Hints before code.** When Michael is stuck, Claude gives the next hint: first a question, then the concept or doc to look up, then pseudocode. Code only on "show me the answer", and then Michael retypes it and explains it back.
+- **Cold quiz first.** Every session opens with a 5-minute quiz on the last session's material, before any work.
+- **Michael's notes are his.** `docs/learning/` is in his words. Claude comments under a `> Claude:` prefix and never rewrites.
 
 When unsure which side something falls on, it is concept-critical.
 
@@ -93,7 +97,7 @@ Files changed, decisions made, commands run and their real results, remaining ri
 ### Escape hatches
 
 - "just write it" → implement fully, no TODOs
-- "show me the answer" → fill in the TODOs I'm stuck on, with reasoning
+- "show me the answer" → give the code for the part I'm stuck on, with reasoning; I retype it and explain it back
 - "production speed" → drop teaching mode for the rest of this task
 - "skip brainstorming" → bypass the Superpowers design gate
 - "subagent mode" → suspend this contract and use subagent-driven development for this task
@@ -150,7 +154,7 @@ Keep code comments to a minimum, in both TypeScript/React and Python. Do not nar
 - Flags a predictable future change (e.g. a known follow-up, a deliberate simplification that will need revisiting).
 - States essential information the reader cannot get from the code itself: a non-obvious constraint, a subtle invariant, a workaround for a specific bug, or behavior that would otherwise surprise a reader.
 
-If you're unsure whether a comment clears that bar, leave it out. The `// TODO(you):` markers used by the Teaching Contract are the one standing exception.
+If you're unsure whether a comment clears that bar, leave it out.
 
 ## Command and Tool Safety
 
